@@ -3,7 +3,7 @@
 
 import jwt from 'jsonwebtoken';
 
-import User from '../models/User.js';
+import User from '../models/user.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import AppError from '../utils/appError.js';
 import { HTTP_STATUS } from '../utils/httpCodes.js';

@@ -1,27 +1,26 @@
 import {Router} from 'express';
 
 import {
-createProduct, deleteProduct, getAllProducts, getProductById, updateProduct 
+createProduct, deleteProduct, getProducts, getProductById, updateProduct 
 }from '../controllers/productController.js';
-import validate from '../middlewares/authMiddlewares.js';
 import upload from '../middlewares/uploadMiddleware.js';
-import validate from '../validators/productValidator.js';
+import validate from '../middlewares/validate.js';
 import {
     createProductValidator,
     listProductsValidator,
     productIdValidator,
     updateProductValidation
-} from '../validators/productValidator.js';
+} from '../validators/productValidators.js';
 import authencticate from '../middlewares/authMiddlewares.js';
 
 const router = Router();
 
 router.use(authencticate);
 
-router.get('/',listProductsValidator, validate, getAllProducts);
+router.get('/', listProductsValidator, validate, getProducts);
 router.get('/:id', productIdValidator, validate, getProductById);
-router.post('/', upload.single('image'), createProductValidation,validate,createProduct);
-router.put('/:id',productIdValidator, updateProductValidation, validate, updateProduct);
+router.post('/', upload.single('image'), createProductValidator, validate, createProduct);
+router.put('/:id', productIdValidator, updateProductValidation, validate, updateProduct);
 router.delete('/:id', productIdValidator, validate, deleteProduct);
 
 export default router;

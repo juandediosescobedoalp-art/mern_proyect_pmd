@@ -12,7 +12,7 @@ const authencticate = (req, _res, next) => {
     }
 
     try{
-        const playload = jwt.verify(token, process.env.JWT_SECRET);
+        const payload = jwt.verify(token, process.env.JWT_SECRET);
         req.user = {userId: payload.userId, email: payload.email};
         return next();
 

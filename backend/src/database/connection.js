@@ -1,8 +1,8 @@
 import  mongoose from 'mongoose';
 
-const connectDB = async(mongoUri) => {
-    if(!mongoUri){
-        throw new Error('ONGODB_URI is requerid');
+const connectDB = async (mongoUri) => {
+    if (!mongoUri) {
+        throw new Error('MONGO_URI is required');
     }
 
     mongoose.set('strictQuery', true);
